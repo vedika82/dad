@@ -1,5 +1,7 @@
 import React from 'react';
 import './ProductList.css'; 
+import { useDispatch, useSelector } from 'react-redux';
+import { addItemToCart } from './CartSlice';// addItemToCart is used to get the reducer function detail to dispatch which product is added to the cart to store.js.
 
 const ProductList = () => {
 
@@ -8,6 +10,25 @@ const ProductList = () => {
     { id: 2, name: 'Product B', price: 75 },
     { id: 3, name: 'Product C', price: 30 },
   ];
+
+
+
+// initialize dispatch and use useSelector to access the cartItems from the Redux store:.
+  const dispatch = useDispatch();
+  const cartItems = useSelector(state => state.cart.cartItems); // Get cart items globally
+
+
+
+
+// This button, when clicked, invokes the handleAddToCart function with the product as an argument.
+// The button's appearance is dynamically determined by whether the product is included in the disabledProducts array, which disables the button if the product is in the array or if the product is added.
+// This functionality prevents adding duplicate items to the cart and provides visual feedback by styling the button as disabled when necessary.
+//i.e the button will not work as soon as the product is added
+  const handleAddToCart = product => {
+    dispatch(addItemToCart(product));// Add product to cart
+  };
+
+
 
   return (
     <div className="product-list">
@@ -20,9 +41,21 @@ const ProductList = () => {
           {/* <span className="product-name">{product.name}</span>
           <span className="product-price">${product.price}</span> */}
             <span>{product.name} - ${product.price}</span>
-             <button>
-              Add to Cart
+
+
+
+          {/* implement the functionality to add the data to the cart and disable the “Add to Cart” button using global state from Redux . In the <button> tag call one function handleAddToCart for onClick event.</button> */}
+            <button
+              className={`add-to-cart-btn ${cartItems.some(item => item.id === product.id) ? 'disabled' : ''}`}
+              onClick={() => handleAddToCart(product)}
+              disabled={cartItems.some(item => item.id === product.id)} // Disable if already in cart
+            >
+              {cartItems.some(item => item.id === product.id) ? 'Added' : 'Add to Cart'}
             </button>
+
+
+
+
         </li>
       ))
 
