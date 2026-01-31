@@ -14,6 +14,19 @@ const ProductList = () => {
       <h2 className="product-list-title">Products</h2>
       <ul className="product-list-items">
      
+     {/* Now you need to show the product list in the front end. For this you need to apply the map method within the <ul> tag with class name "product-list-items". */}
+     {products.map(product => (
+        <li key={product.id} className="product-list-item">
+          {/* <span className="product-name">{product.name}</span>
+          <span className="product-price">${product.price}</span> */}
+            <span>{product.name} - ${product.price}</span>
+             <button>
+              Add to Cart
+            </button>
+        </li>
+      ))
+
+     }
       </ul>
     </div>
   );
