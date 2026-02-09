@@ -17,17 +17,16 @@ const SuperCoin = () => {
   useEffect(() => {
     // Calculate super coins based on total amount
    if (totalAmount > 100 && totalAmount <= 200) {
-    const superCoins = 10; }// Example: 1 super coin for every $10 spent
+     setSuperCoins(10); }
     else if (totalAmount > 200 && totalAmount <= 500) {
-      const superCoins = 20;
+       setSuperCoins(20);
     }
      else if (totalAmount > 500) {
-      const superCoins = 30;
+       setSuperCoins(30);
     }
     else {
-      const coins = 0;
+       setSuperCoins(0);
     }
-    setSuperCoins(superCoins);
   }, [totalAmount]);
 
 
